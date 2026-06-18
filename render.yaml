@@ -1,0 +1,19 @@
+# Render Blueprint — one public URL, WebSockets included.
+# Deploy: push this repo to GitHub, then on render.com → "New +" → "Blueprint"
+# → pick the repo. Render reads this file, builds, and gives you a live URL.
+services:
+  - type: web
+    name: cupi-trading-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_SECRET
+        generateValue: true   # Render generates a strong secret for you
+      - key: CLIENT_ORIGIN
+        value: "*"
